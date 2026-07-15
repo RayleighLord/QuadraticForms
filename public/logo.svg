@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Quadratic Form Explorer</title>
+  <desc id="desc">A luminous wireframe saddle representing a quadratic surface.</desc>
+  <defs>
+    <linearGradient id="background" x1="8" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17253f"/>
+      <stop offset="1" stop-color="#090d18"/>
+    </linearGradient>
+    <linearGradient id="surface" x1="9" y1="20" x2="55" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66e5ff"/>
+      <stop offset="0.52" stop-color="#8c9bff"/>
+      <stop offset="1" stop-color="#e676ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#background)"/>
+  <path d="M10 21.5C20.5 28.8 43.5 42.8 54 42.5M10 42.5C20.5 35.2 43.5 21.2 54 21.5" fill="none" stroke="url(#surface)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M13 27.4C23.2 31.3 40.8 36.7 51 36.6M13 36.6C23.2 32.7 40.8 27.3 51 27.4" fill="none" stroke="url(#surface)" stroke-opacity=".55" stroke-width="1.15"/>
+  <path d="M18 16.5C25.4 24 25.4 40 18 47.5M46 16.5C38.6 24 38.6 40 46 47.5M25 13.8C30 23.8 30 40.2 25 50.2M39 13.8C34 23.8 34 40.2 39 50.2" fill="none" stroke="url(#surface)" stroke-opacity=".72" stroke-width="1.35" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="2.25" fill="#f4f8ff"/>
+</svg>

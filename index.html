@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An interactive three-dimensional explorer for real quadratic forms in two variables."
+    />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <title>Quadratic Form Explorer</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="plot-panel" aria-labelledby="plot-heading">
+        <h1 id="plot-heading" class="sr-only">Interactive quadratic form surface</h1>
+        <div
+          id="surface-stage"
+          class="surface-stage"
+          role="img"
+          aria-labelledby="surface-title surface-description"
+        >
+          <span id="surface-title" class="sr-only">Graph of the active quadratic form</span>
+          <span id="surface-description" class="sr-only">
+            A rotatable three-dimensional graph of z equals omega of x and y. The omega direction
+            is visually compressed for clarity.
+          </span>
+        </div>
+      </main>
+
+      <div class="plot-prompt" aria-label="Plot interaction help">
+        <span class="drag-mark" aria-hidden="true">↻</span>
+        <span>Drag to rotate</span>
+        <button id="reset-view-button" class="prompt-button" type="button">Reset view</button>
+      </div>
+
+      <section class="surface-summary" aria-labelledby="surface-name">
+        <div class="summary-heading">
+          <div>
+            <p class="eyebrow">Surface</p>
+            <h2 id="surface-name">Hyperbolic paraboloid (saddle)</h2>
+          </div>
+          <span id="definiteness-chip" class="status-chip is-indefinite">Indefinite</span>
+        </div>
+
+        <div class="signature-row">
+          <div class="signature-item">
+            <span class="result-label">Signature</span>
+            <div id="signature-output" class="math-output prominent-math"></div>
+          </div>
+        </div>
+
+        <div id="polynomial-output" class="math-output polynomial-output"></div>
+      </section>
+
+      <aside class="control-rail" aria-label="Quadratic form controls">
+        <section class="control-section input-section" aria-labelledby="form-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Quadratic form</p>
+              <h2 id="form-heading"><span id="omega-heading"></span></h2>
+            </div>
+          </div>
+
+          <form id="quadratic-form" novalidate>
+            <div class="input-panel">
+              <div class="matrix-equation">
+                <span id="matrix-prefix" class="matrix-prefix"></span>
+                <div class="matrix-brackets" aria-label="Symmetric two by two matrix">
+                  <div class="matrix-entry">
+                    <label for="matrix-a">a<sub>11</sub></label>
+                    <input
+                      id="matrix-a"
+                      type="text"
+                      inputmode="decimal"
+                      value="0"
+                      maxlength="48"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-describedby="matrix-a-error"
+                    />
+                    <span id="matrix-a-error" class="field-error"></span>
+                  </div>
+                  <div class="matrix-entry off-diagonal">
+                    <label for="matrix-b">a<sub>12</sub></label>
+                    <input
+                      id="matrix-b"
+                      type="text"
+                      inputmode="decimal"
+                      value="1"
+                      maxlength="48"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-describedby="matrix-b-error"
+                    />
+                    <span id="matrix-b-error" class="field-error"></span>
+                  </div>
+                  <div class="matrix-mirror" aria-label="a two one, mirrored from a one two">
+                    <span class="mirror-label">a<sub>21</sub></span>
+                    <output id="matrix-b-mirror">1</output>
+                  </div>
+                  <div class="matrix-entry">
+                    <label for="matrix-c">a<sub>22</sub></label>
+                    <input
+                      id="matrix-c"
+                      type="text"
+                      inputmode="decimal"
+                      value="0"
+                      maxlength="48"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-describedby="matrix-c-error"
+                    />
+                    <span id="matrix-c-error" class="field-error"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <p id="form-error" class="form-error" aria-live="polite"></p>
+              <button id="visualize-button" class="primary-button" type="submit">
+                Visualize
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="control-section principal-section" aria-labelledby="principal-heading">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">Principal axes</p>
+              <h2 id="principal-heading">Diagonal form</h2>
+            </div>
+            <span id="rank-chip" class="rank-chip">Rank 2</span>
+          </div>
+          <div id="principal-form-output" class="math-output principal-output"></div>
+        </section>
+
+        <p
+          id="interaction-status"
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
+      </aside>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-pressed="true"
+        aria-label="Switch to light mode"
+      >
+        <span id="theme-toggle-icon" class="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span id="theme-toggle-label">Light mode</span>
+      </button>
+
+      <noscript>This explorer requires JavaScript to render the quadratic surface.</noscript>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
